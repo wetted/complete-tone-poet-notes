@@ -1,0 +1,210 @@
+/* ============================================================
+   The Complete Tone Poet Catalog Notes — web stylesheet
+   Blue Note blue, Tone Poet gold, warm cream paper,
+   and a late-night-club mode for dark-preferring readers.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+  --blue: #0033a0;         /* Blue Note blue */
+  --blue-visited: #4a5f9e;
+  --gold: #a8862d;         /* Tone Poet gold (text-safe) */
+  --gold-bright: #c9a227;  /* accents and rules */
+  --paper: #faf6ee;        /* warm cream */
+  --ink: #1d1b18;
+  --muted: #6f6759;
+  --line: #e4ddcb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blue: #8fb4f2;
+    --blue-visited: #7d92c9;
+    --gold: #d4af37;
+    --gold-bright: #e3c257;
+    --paper: #17140f;      /* late-night club */
+    --ink: #ece5d6;
+    --muted: #a89f8d;
+    --line: #37312a;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 2.5rem 1.5rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  border-top: 6px solid var(--blue);
+}
+
+/* ---------- Headings: Blue Note poster typography ---------- */
+
+h1, h2, h3, h4 {
+  font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.6em 0 0.3em;
+}
+
+/* The date line directly under the main title */
+h1 + h3 {
+  color: var(--gold);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.9em;
+}
+
+/* The revision/copyright paragraph beneath the title block */
+h1 + h3 + p {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid var(--gold-bright);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 0.09em;
+  margin: 1.9em 0 0.6em;
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:visited {
+  color: var(--blue-visited);
+}
+
+a:hover,
+a:focus {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Catalog entries and lists ---------- */
+
+ol { padding-left: 1.5em; }
+ul { padding-left: 1.3em; }
+
+li { margin-bottom: 0.85em; }
+
+ol > li::marker {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+ul > li::marker {
+  color: var(--blue);
+}
+
+strong { font-weight: 600; }
+
+/* ---------- Editorial elements ---------- */
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.2em 1.2em;
+  border-left: 4px solid var(--gold-bright);
+  color: var(--muted);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 3px solid var(--line);
+  margin: 2.5em 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--line);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  overflow-x: auto;
+  background: var(--line);
+  padding: 1em;
+  border-radius: 4px;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+th {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 3px solid var(--blue);
+  padding: 0.4em 0.6em;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4em 0.6em;
+}
+
+/* ---------- Finishing touches ---------- */
+
+::selection {
+  background: var(--gold-bright);
+  color: #17140f;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    border-top: none;
+    font-size: 11pt;
+  }
+  a { color: #000; }
+  h2 { border-bottom-color: #000; }
+}
