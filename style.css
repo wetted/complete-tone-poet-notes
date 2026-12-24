@@ -1,29 +1,33 @@
 /* ============================================================
    The Complete Tone Poet Catalog Notes — web stylesheet
-   Blue Note blue, Tone Poet gold, warm cream paper,
-   and a late-night-club mode for dark-preferring readers.
+   Tone Poet store blue (#637bdc) on warm cream paper, with a
+   late-night-club mode for dark-preferring readers.
+   Headings: Helvetica-style system sans (matches the Blue Note
+   store). Body: Source Serif 4 (serif).
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
-  --blue: #0033a0;         /* Blue Note blue */
-  --blue-visited: #4a5f9e;
-  --gold: #a8862d;         /* Tone Poet gold (text-safe) */
-  --gold-bright: #c9a227;  /* accents and rules */
+  --blue: #637bdc;         /* Tone Poet store blue — matched from store.bluenote.com */
+  --blue-deep: #3f5cc9;    /* high-contrast variant: hover/active + selection */
+  --blue-visited: #6e7aa8; /* muted blue-grey for visited links */
   --paper: #faf6ee;        /* warm cream */
   --panel: #f4efe2;        /* recessed panels (TOC) */
   --ink: #1d1b18;
   --muted: #6f6759;
   --line: #e4ddcb;
+
+  /* One sans family for every heading; serif for body */
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --blue: #8fb4f2;
-    --blue-visited: #7d92c9;
-    --gold: #d4af37;
-    --gold-bright: #e3c257;
+    --blue: #93a8ee;       /* lightened store blue for dark paper */
+    --blue-deep: #b9c5f8;  /* brightest variant for dark-mode headings/hover */
+    --blue-visited: #8791bb;
     --paper: #17140f;      /* late-night club */
     --panel: #211c15;
     --ink: #ece5d6;
@@ -38,22 +42,23 @@ html {
 
 body {
   margin: 0 auto;
-  max-width: 46rem;
+  max-width: 64rem;
   padding: 2.5rem 1.5rem 4rem;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
   border-top: 6px solid var(--blue);
 }
 
-/* ---------- Headings: Blue Note poster typography, initial caps ---------- */
+/* ---------- Headings: one sans family, store blue, initial caps ---------- */
 
 h1, h2, h3, h4 {
-  font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--font-heading);
+  color: var(--blue);
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  letter-spacing: normal;
 }
 
 h1 {
@@ -64,10 +69,9 @@ h1 {
 
 /* The date line directly under the main title */
 h1 + h3 {
-  color: var(--gold);
   font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   margin: 0 0 0.9em;
 }
 
@@ -79,18 +83,22 @@ h1 + h3 + p {
 
 h2 {
   font-size: 1.55rem;
-  font-weight: 600;
+  font-weight: 700;
   margin: 2.2em 0 0.8em;
   padding-bottom: 0.3em;
-  border-bottom: 3px solid var(--gold-bright);
+  border-bottom: 3px solid var(--blue);
 }
 
 h3 {
   font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--blue);
-  letter-spacing: 0.03em;
+  font-weight: 700;
   margin: 1.9em 0 0.6em;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.6em 0 0.5em;
 }
 
 /* ---------- Table of contents ---------- */
@@ -135,13 +143,13 @@ h3 {
   text-decoration: underline;
 }
 
-/* Top-level entries in the display face; nested entries as serif links */
+/* Top-level entries in the heading sans; nested entries as body-serif links */
 #TOC > ul > li > a,
 #TOC > ul > li > a:visited {
-  font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-size: 1.05em;
-  color: var(--ink);
+  color: var(--blue);
 }
 
 /* ---------- Back-to-top links ---------- */
@@ -153,16 +161,16 @@ h3 {
 }
 
 .back-to-top a {
-  font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   color: var(--muted);
   text-decoration: none;
 }
 
 .back-to-top a:hover,
 .back-to-top a:focus {
-  color: var(--gold);
+  color: var(--blue);
   text-decoration: underline;
 }
 
@@ -181,6 +189,7 @@ a:visited {
 
 a:hover,
 a:focus {
+  color: var(--blue-deep);
   text-decoration-thickness: 2px;
 }
 
@@ -192,8 +201,8 @@ ul { padding-left: 1.3em; }
 li { margin-bottom: 0.85em; }
 
 ol > li::marker {
-  color: var(--gold);
-  font-weight: 600;
+  color: var(--blue);
+  font-weight: 700;
 }
 
 ul > li::marker {
@@ -207,7 +216,7 @@ strong { font-weight: 600; }
 blockquote {
   margin: 1.5em 0;
   padding: 0.2em 1.2em;
-  border-left: 4px solid var(--gold-bright);
+  border-left: 4px solid var(--blue);
   color: var(--muted);
   font-style: italic;
 }
@@ -246,9 +255,9 @@ table {
 }
 
 th {
-  font-family: "Oswald", "Arial Narrow", sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--blue);
   text-align: left;
   border-bottom: 3px solid var(--blue);
   padding: 0.4em 0.6em;
@@ -262,8 +271,8 @@ td {
 /* ---------- Finishing touches ---------- */
 
 ::selection {
-  background: var(--gold-bright);
-  color: #17140f;
+  background: var(--blue-deep);
+  color: var(--paper);
 }
 
 img {
@@ -279,6 +288,7 @@ img {
     font-size: 11pt;
   }
   a { color: #000; }
+  h1, h2, h3, h4 { color: #000; }
   h2 { border-bottom-color: #000; }
   #TOC { background: none; }
   .back-to-top { display: none; }
