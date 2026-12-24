@@ -12,6 +12,7 @@
   --gold: #a8862d;         /* Tone Poet gold (text-safe) */
   --gold-bright: #c9a227;  /* accents and rules */
   --paper: #faf6ee;        /* warm cream */
+  --panel: #f4efe2;        /* recessed panels (TOC) */
   --ink: #1d1b18;
   --muted: #6f6759;
   --line: #e4ddcb;
@@ -24,6 +25,7 @@
     --gold: #d4af37;
     --gold-bright: #e3c257;
     --paper: #17140f;      /* late-night club */
+    --panel: #211c15;
     --ink: #ece5d6;
     --muted: #a89f8d;
     --line: #37312a;
@@ -46,13 +48,12 @@ body {
   border-top: 6px solid var(--blue);
 }
 
-/* ---------- Headings: Blue Note poster typography ---------- */
+/* ---------- Headings: Blue Note poster typography, initial caps ---------- */
 
 h1, h2, h3, h4 {
   font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
-  text-transform: uppercase;
   line-height: 1.2;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
 }
 
 h1 {
@@ -66,7 +67,7 @@ h1 + h3 {
   color: var(--gold);
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   margin: 0 0 0.9em;
 }
 
@@ -88,8 +89,59 @@ h3 {
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--blue);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.03em;
   margin: 1.9em 0 0.6em;
+}
+
+/* ---------- Table of contents ---------- */
+
+#TOC {
+  margin: 2.2em 0;
+  padding: 1.2em 1.6em 1.3em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+}
+
+#TOC h2 {
+  margin: 0 0 0.5em;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.25rem;
+}
+
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#TOC ul ul {
+  padding-left: 1.2em;
+  margin: 0.25em 0 0.4em;
+}
+
+#TOC li {
+  margin: 0.3em 0;
+}
+
+#TOC a {
+  text-decoration: none;
+}
+
+#TOC a:hover,
+#TOC a:focus {
+  text-decoration: underline;
+}
+
+/* Top-level entries in the display face; nested entries as serif links */
+#TOC > ul > li > a,
+#TOC > ul > li > a:visited {
+  font-family: "Oswald", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  font-size: 1.05em;
+  color: var(--ink);
 }
 
 /* ---------- Links ---------- */
@@ -173,9 +225,8 @@ table {
 
 th {
   font-family: "Oswald", "Arial Narrow", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   font-weight: 600;
+  letter-spacing: 0.02em;
   text-align: left;
   border-bottom: 3px solid var(--blue);
   padding: 0.4em 0.6em;
@@ -207,4 +258,5 @@ img {
   }
   a { color: #000; }
   h2 { border-bottom-color: #000; }
+  #TOC { background: none; }
 }
