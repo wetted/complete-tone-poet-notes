@@ -1,33 +1,36 @@
 /* ============================================================
    The Complete Tone Poet Catalog Notes — web stylesheet
-   Tone Poet store blue (#637bdc) on warm cream paper, with a
+   Tone Poet page blue (#0076d6) on warm cream paper, with a
    late-night-club mode for dark-preferring readers.
-   Headings: Helvetica-style system sans (matches the Blue Note
-   store). Body: Source Serif 4 (serif).
+   All-sans typography matching the Blue Note Tone Poet site:
+   body = Arial-first stack; headings/bold = Helvetica Neue LT
+   stack. No web fonts — everything resolves from the system.
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap");
-
 :root {
-  --blue: #637bdc;         /* Tone Poet store blue — matched from store.bluenote.com */
-  --blue-deep: #3f5cc9;    /* high-contrast variant: hover/active + selection */
-  --blue-visited: #6e7aa8; /* muted blue-grey for visited links */
+  --blue: #0076d6;         /* Tone Poet page blue — matched from store.bluenote.com */
+  --blue-deep: #005aa3;    /* high-contrast variant: hover/active + selection */
+  --blue-visited: #6a90af; /* muted blue-grey for visited links */
   --paper: #faf6ee;        /* warm cream */
   --panel: #f4efe2;        /* recessed panels (TOC) */
   --ink: #1d1b18;
   --muted: #6f6759;
   --line: #e4ddcb;
 
-  /* One sans family for every heading; serif for body */
-  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Sans stacks from the Blue Note Tone Poet site:
+     body = Arial-first; headings/bold = Helvetica Neue LT first.
+     "Helvetica Neue LT Std" is spelled out at the front so machines
+     with it installed pick it up; beyond that the stacks fall back
+     exactly as the site's own do. */
+  --font-body: 'arial', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Helvetica Neue LT Std", helvetica-neue-lt, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --blue: #93a8ee;       /* lightened store blue for dark paper */
-    --blue-deep: #b9c5f8;  /* brightest variant for dark-mode headings/hover */
-    --blue-visited: #8791bb;
+    --blue: #66ace6;       /* lightened Tone Poet blue for dark paper */
+    --blue-deep: #97ccf7;  /* brightest variant for dark-mode headings/hover */
+    --blue-visited: #8fa9bf;
     --paper: #17140f;      /* late-night club */
     --panel: #211c15;
     --ink: #ece5d6;
@@ -143,7 +146,7 @@ h4 {
   text-decoration: underline;
 }
 
-/* Top-level entries in the heading sans; nested entries as body-serif links */
+/* Top-level entries in the heading stack; nested entries as body-font links */
 #TOC > ul > li > a,
 #TOC > ul > li > a:visited {
   font-family: var(--font-heading);
