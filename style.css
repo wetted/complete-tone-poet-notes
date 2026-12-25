@@ -92,6 +92,20 @@ h2 {
   border-bottom: 3px solid var(--blue);
 }
 
+/* Small oval before each section heading — the wide-disc shape of the
+   Blue Note mark (≈1.7:1), in the section blue. The lift puts the
+   oval's center at cap height (0.16em lift + half of the 0.4em height). */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.68em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-right: 0.5em;
+  vertical-align: 0.16em;
+}
+
 h3 {
   font-size: 1.1rem;
   font-weight: 700;
@@ -120,6 +134,11 @@ h4 {
   padding-bottom: 0;
   border-bottom: none;
   font-size: 1.25rem;
+}
+
+/* The TOC heading is a panel title, not a section banner — no oval. */
+#TOC h2::before {
+  content: none;
 }
 
 #TOC ul {
@@ -295,4 +314,5 @@ img {
   h2 { border-bottom-color: #000; }
   #TOC { background: none; }
   .back-to-top { display: none; }
+  h2::before { background: #000; }
 }
