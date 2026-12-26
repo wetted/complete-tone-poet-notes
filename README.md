@@ -2,8 +2,8 @@
 
 ### 8 January 2027, 185 titles 
 
-Revision: 24 December 2026  
 by Dean Wette, ©2019-2027  
+Revision: 24 December 2026  
 Please do not redistribute without explicit permission from the author.  
 
 ### About the Tone Poet Catalog Notes 
