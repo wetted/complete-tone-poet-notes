@@ -1,16 +1,24 @@
 /* ============================================================
    The Complete Tone Poet Catalog Notes — web stylesheet
    Tone Poet page blue (#0076d6) on warm cream paper, with a
-   late-night-club mode for dark-preferring readers.
+   late-night-club mode for dark-preferring readers and a manual
+   toggle button (top right) that overrides the system preference.
+   Blue Note theming: an accent bar across the top and oval
+   disc-dot section dividers echoing the Blue Note mark.
    All-sans typography matching the Blue Note Tone Poet site:
    body = Arial-first stack; headings/bold = Helvetica Neue LT
    stack. No web fonts — everything resolves from the system.
    ============================================================ */
 
 :root {
+  color-scheme: light dark; /* UA chrome (scrollbars etc.) follows the OS
+                               scheme unless the toggle overrides it */
   --blue: #0076d6;         /* Tone Poet page blue — matched from store.bluenote.com */
+  --link: #0066bb;         /* link text: the store blue darkened to clear WCAG AA
+                              (4.5:1) on both cream paper and recessed panels.
+                              Brand blue stays for headings, markers, borders. */
   --blue-deep: #005aa3;    /* high-contrast variant: hover/active + selection */
-  --blue-visited: #6a90af; /* muted blue-grey for visited links */
+  --blue-visited: #4f6d8a; /* muted blue-grey for visited links (AA-safe) */
   --paper: #faf6ee;        /* warm cream */
   --panel: #f4efe2;        /* recessed panels (TOC) */
   --ink: #1d1b18;
@@ -26,9 +34,13 @@
   --font-heading: "Helvetica Neue LT Std", helvetica-neue-lt, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
+/* Dark palette, applied when the OS prefers dark and the reader has not
+   forced light, or when the toggle forces dark. The two blocks below are
+   deliberate duplicates — keep them in sync. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --blue: #66ace6;       /* lightened Tone Poet blue for dark paper */
+    --link: #66ace6;       /* dark-mode links: the lightened blue already clears AA */
     --blue-deep: #97ccf7;  /* brightest variant for dark-mode headings/hover */
     --blue-visited: #8fa9bf;
     --paper: #17140f;      /* late-night club */
@@ -37,6 +49,23 @@
     --muted: #a89f8d;
     --line: #37312a;
   }
+}
+
+:root[data-theme="dark"] {
+  --blue: #66ace6;
+  --link: #66ace6;
+  --blue-deep: #97ccf7;
+  --blue-visited: #8fa9bf;
+  --paper: #17140f;
+  --panel: #211c15;
+  --ink: #ece5d6;
+  --muted: #a89f8d;
+  --line: #37312a;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 html {
@@ -53,6 +82,52 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   border-top: 6px solid var(--blue);
+}
+
+/* ---------- PROTOTYPE ONLY: Blue Note lockup inline with the title ----------
+   insert-toc.lua (enhancement 4) inlines blue-note-lockup.svg as the first
+   element of the H1, with fills switched to currentColor — so this block
+   only sizes it; the heading's own color (var(--blue)) recolors it in both
+   light and dark mode. The h1 becomes a flex row: logo left, title text to
+   its right, wrapping as needed. Delete this block, enhancement 4 in
+   insert-toc.lua, and the SVG when the prototype is rejected or replaced
+   by official art. */
+
+h1 {
+  display: flex;
+  align-items: baseline; /* the SVG's flex baseline is its bottom edge, so
+                            the oval's bottom seats on the title's
+                            alphabetic baseline */
+  gap: 0.45em;
+  margin-bottom: 0.9em; /* extra breathing room between the masthead and
+                           the date/colophon block that follows */
+}
+
+h1 svg.title-logo {
+  flex: 0 0 auto;
+  height: 1.7em;
+  width: auto;
+}
+
+/* Narrow screens: the flex h1 leaves the title text only the space the
+   logo doesn't use, and the text is an anonymous flex item that cannot
+   shrink below its min-content width (the longest word at 40px ~ 181px).
+   Below a ~456px viewport the title then overflows the page sideways
+   (measured 26 Dec 2026 at 390px: 57px of horizontal scroll). Stack the
+   logo above the title instead; the one-line layout is untouched at
+   30rem and wider, where the title still fits beside the logo. */
+@media (max-width: 30rem) {
+  h1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3em;
+  }
+}
+
+/* Extra air between the date line and the colophon paragraph
+   (margin-top beats the h3's collapsed bottom margin) */
+h1 + h3 + p {
+  margin-top: 1.75em;
 }
 
 /* ---------- Headings: one sans family, store blue, initial caps ---------- */
@@ -171,7 +246,7 @@ h4 {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.05em;
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* ---------- Back-to-top links ---------- */
@@ -192,14 +267,167 @@ h4 {
 
 .back-to-top a:hover,
 .back-to-top a:focus {
-  color: var(--blue);
+  color: var(--blue-deep);
   text-decoration: underline;
 }
 
-/* ---------- Links ---------- */
+/* The appendices run compact: the seam between them is the h2 margin
+   alone (the filter inserts no back-to-top links between them), matching
+   the Appendices-banner → Appendix A gap. The main-body sections keep the
+   roomier h2 margin-top 2.2em and back-to-top margin-top 1.4em; the
+   back-to-top rule below styles the one remaining link in the appendices
+   region (the end-of-document link). */
+#appendices ~ h2 {
+  margin-top: 1em;
+}
+
+#appendices ~ .back-to-top {
+  margin-top: 0.5em;
+}
+
+/* ---------- Dark-mode toggle ---------- */
+
+/* Hidden until the page script marks it .ready — readers without JS keep
+   the automatic prefers-color-scheme behavior and never see a dead button. */
+#theme-toggle {
+  display: none;
+  position: fixed;
+  top: 0.9rem;
+  right: 3.9rem; /* email button: right 1rem + width 2.4rem, + 0.5rem gap */
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#theme-toggle.ready {
+  display: flex;
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Show the icon of the mode you'd switch TO (set by the script). */
+#theme-toggle .icon-sun { display: none; }
+#theme-toggle[data-mode="dark"] .icon-moon { display: none; }
+#theme-toggle[data-mode="dark"] .icon-sun { display: block; }
+
+/* ---------- Print button ---------- */
+
+/* Sits to the left of the theme toggle — the three fixed top-right
+   buttons run print, toggle, email, left to right. Same reveal-by-JS
+   pattern (.ready); printing also works via the browser's own Print
+   command, and the print handler in the template expands the
+   collapsibles and forces light mode either way. */
+#print-button {
+  display: none;
+  position: fixed;
+  top: 0.9rem;
+  right: 6.8rem; /* theme toggle: right 3.9rem + width 2.4rem, + 0.5rem gap */
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#print-button.ready {
+  display: flex;
+}
+
+#print-button:hover,
+#print-button:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#print-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#print-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---------- Email button ---------- */
+
+/* Rightmost of the three fixed top-right buttons (print, theme toggle,
+   email). A mailto link, so it needs no JS: unlike the other two it is
+   visible immediately — no .ready gating — and the anchor carries the
+   same circular chrome (text-decoration removed). Address and offsets
+   are documented in developer.md. */
+#email-button {
+  position: fixed;
+  top: 0.9rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  box-sizing: border-box; /* anchors default to content-box; the buttons
+                             get border-box from the UA — match them */
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#email-button:hover,
+#email-button:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#email-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#email-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---------- Links ----------
+   Link text uses --link, the AA-safe darkening of the store blue (4.5:1+
+   on both paper and panel backgrounds, light and dark); brand blue stays
+   for headings, markers, borders and button chrome. Hover/focus darken
+   further to --blue-deep. Contrast measured 26 Dec 2026. */
 
 a {
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -232,6 +460,77 @@ ul > li::marker {
 }
 
 strong { font-weight: 600; }
+
+/* ---------- Collapsible sublists (HTML edition only) ---------- */
+
+/* build.sh converts fenced-div blocks marked .collapsible in the markdown
+   into native <details> elements, collapsed by default — used for the
+   Round Trip sublists in the appendices. The parent entry's own text is
+   the div's first block and becomes the <summary>, so the entry line
+   doubles as the toggle; the markdown keeps a plain nested list, so the
+   PDF shows the same sublist expanded. The sublist carries the recessed
+   panel treatment, echoing the TOC. */
+
+details.collapsible > summary {
+  cursor: pointer;
+}
+
+details.collapsible > summary::marker {
+  color: var(--blue);
+}
+
+details.collapsible > summary:hover,
+details.collapsible > summary:focus-visible {
+  color: var(--blue-deep);
+}
+
+details.collapsible > ol {
+  margin: 0.5em 0 0.3em;
+  padding: 0.55em 1em 0.6em 1.4em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* Heading-font toggles. The body-child group covers the release notes
+   and the four catalog categories; the eight appendix sections are
+   excluded — their descriptions stay plain prose (the maintainer's
+   call, 27 Dec 2026). The Appendix E label rows and the Appendix H
+   author rows used to be top-level too — each stands in for what was
+   an h3 subheading — but the appendix-section folds moved them inside
+   their appendix <details>, so the nested direct-child selector keeps
+   their look. The Round Trip toggles sit inside <li> in both groups,
+   so neither selector touches them. */
+body > details.collapsible,
+details.collapsible > details.collapsible {
+  margin: 0.6em 0;
+}
+
+body > details.collapsible:not(.appendix-section) > summary,
+details.collapsible > details.collapsible > summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* The TOC's Appendices entry folds (insert-toc.lua marks the branch
+   .collapsible; build.sh wraps it). The summary stands in for the old
+   top-level TOC entry: heading font and weight in link blue, disclosure
+   triangle as the affordance. The A-J sublist is a <ul>, so it keeps the
+   plain nested-list look (#TOC ul ul) — the recessed-panel rule above
+   only targets collapsible <ol> sublists. The hover rule is repeated
+   because the #TOC id outranks the generic hover rule above. */
+#TOC details.collapsible > summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+}
+
+#TOC details.collapsible > summary:hover,
+#TOC details.collapsible > summary:focus-visible {
+  color: var(--blue-deep);
+}
 
 /* ---------- Editorial elements ---------- */
 
@@ -302,17 +601,56 @@ img {
   height: auto;
 }
 
+@page {
+  margin: 0.75in 0.7in; /* tunable starting point */
+}
+
 @media print {
   body {
     background: #fff;
     color: #000;
     border-top: none;
     font-size: 11pt;
+    padding: 0; /* @page margins handle the paper; no extra body padding */
   }
   a { color: #000; }
   h1, h2, h3, h4 { color: #000; }
   h2 { border-bottom-color: #000; }
-  #TOC { background: none; }
+  /* Flatten the TOC panel — plain heading + list on paper. */
+  #TOC { background: none; border: none; padding: 0; }
+  /* Flatten the collapsible panels: the template's print handler opens all
+     <details> before printing, and the recessed panel chrome goes away. */
+  details.collapsible > ol {
+    background: none;
+    border: none;
+    padding: 0.3em 0 0 1.4em;
+  }
+  details.collapsible > summary::marker { color: #000; }
+  ol > li::marker,
+  ul > li::marker { color: #000; }
   .back-to-top { display: none; }
+  #theme-toggle { display: none; }
+  #print-button { display: none; }
+  #email-button { display: none; }
+  .title-logo { display: none; }
   h2::before { background: #000; }
+  /* Page breaks mirroring the typst PDF's four #pagebreak() markers, via the
+     stable heading IDs: page 1 = title + release notes + TOC, then each
+     major part. Legacy page-break-* properties kept for older engines. */
+  #introduction,
+  #the-tone-poet-catalog,
+  #everything-else,
+  #appendices {
+    page-break-before: always;
+    break-before: page;
+  }
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  p { orphans: 2; widows: 2; }
 }
