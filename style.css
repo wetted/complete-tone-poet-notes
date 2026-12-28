@@ -484,9 +484,21 @@ details.collapsible > summary:focus-visible {
   color: var(--blue-deep);
 }
 
+/* list-style-position: inside puts each marker at the content edge as
+   an inline box, left-aligned with the text — the maintainer's call
+   (28 Dec 2026): ordered-list numbers read left-aligned; right-aligned
+   (the browser's default outside hanging position) is for data tables.
+   Inside also fixes the overflow bug reported 27 Dec 2026 on Safari,
+   Chrome and iOS Safari: outside markers hung left of the content edge
+   and a bold three-digit "106." (~33px at 17px body size) flowed past
+   the panel border at 1.4em padding. An inside marker can't leave the
+   content box, so the original 1.4em padding stands. Trade-off, seen
+   in opencode/proto-test/list-style-comparison.png: wrapped annotation
+   lines resume under the number, not under the text. */
 details.collapsible > ol {
   margin: 0.5em 0 0.3em;
   padding: 0.55em 1em 0.6em 1.4em;
+  list-style-position: inside;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -629,8 +641,14 @@ img {
   ol > li::marker,
   ul > li::marker { color: #000; }
   .back-to-top { display: none; }
-  #theme-toggle { display: none; }
-  #print-button { display: none; }
+  /* The toggle and print buttons stay hidden until the page script marks
+     them .ready — and "#x.ready" (ID + class) outranks a bare-ID rule,
+     so the ready state must be named here too, or the icons print.
+     (The email button is a plain anchor with no .ready state.) */
+  #theme-toggle,
+  #theme-toggle.ready,
+  #print-button,
+  #print-button.ready,
   #email-button { display: none; }
   .title-logo { display: none; }
   h2::before { background: #000; }
